@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dépenses">
-<meta name="theme-color" content="#0d6b4c">
+<meta name="theme-color" content="#083d2c">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,9 +93,47 @@ nav.tabs button[aria-selected=true]{color:var(--g);box-shadow:inset 0 3px 0 var(
 .status button{border:0;background:none;color:var(--g);font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:underline}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
 @media(prefers-reduced-motion:no-preference){.bar i,.hrow .t i,.cols i{transition:width .4s,height .4s}}
+#splash{position:fixed;inset:0;z-index:50;border:0;padding:0;margin:0;background:radial-gradient(circle at 50% 45%,#14855f,#083d2c 75%);cursor:pointer;display:block;width:100%;height:100%}
+#splash svg{position:absolute;inset:0;width:100%;height:100%}
+#splash svg>rect{fill:transparent}
+#splash span{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font:600 16px Inter,system-ui,sans-serif;opacity:.85}
+[hidden]{display:none!important}
+#splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#splash{transition:opacity .35s,transform .35s}#splash .drip rect{animation:drip 1.2s ease-out both;transform-box:fill-box;transform-origin:top}}
+@keyframes drip{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 </style>
 </head><body>
 
+<button id="splash" aria-label="Entrer dans l’appli"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+<linearGradient id="sp" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="430"><stop offset="0" stop-color="#fff36b"/><stop offset=".55" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+<radialGradient id="wall" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#14855f"/><stop offset="1" stop-color="#083d2c"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#wall)"/>
+<g fill="#000" opacity=".18"><circle cx="90" cy="110" r="38"/><circle cx="430" cy="400" r="52"/><circle cx="410" cy="90" r="20"/><circle cx="70" cy="420" r="26"/></g>
+<g fill="#fff" opacity=".55"><circle cx="128" cy="148" r="3"/><circle cx="398" cy="170" r="2.5"/><circle cx="372" cy="128" r="4"/><circle cx="140" cy="372" r="2.5"/><circle cx="388" cy="352" r="3"/><circle cx="118" cy="300" r="2"/><circle cx="404" cy="260" r="2"/><circle cx="160" cy="118" r="2"/></g>
+<g transform="rotate(-9 256 256)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <g stroke="#0b0b0b" stroke-width="86">
+  <path d="M338 168 C 312 128, 186 120, 182 192 C 178 256, 334 250, 334 322 C 334 398, 206 404, 166 352"/>
+  <path d="M240 70 L 240 140"/><path d="M240 378 L 240 446"/>
+ </g>
+ <g class="drip" fill="#0b0b0b" stroke="none">
+  <rect x="219" y="430" width="42" height="66" rx="21"/><rect x="300" y="350" width="34" height="60" rx="17"/><rect x="150" y="330" width="34" height="76" rx="17"/>
+ </g>
+ <g stroke="url(#sp)" stroke-width="58">
+  <path d="M338 168 C 312 128, 186 120, 182 192 C 178 256, 334 250, 334 322 C 334 398, 206 404, 166 352"/>
+  <path d="M240 70 L 240 140"/><path d="M240 378 L 240 446"/>
+ </g>
+ <g class="drip" fill="#ff9f1c" stroke="none">
+  <rect x="230" y="432" width="20" height="56" rx="10"/><rect x="308" y="352" width="18" height="50" rx="9"/><rect x="158" y="334" width="18" height="64" rx="9"/>
+ </g>
+ <g stroke="#fff" stroke-width="9" opacity=".9">
+  <path d="M310 150 C 280 136, 222 140, 208 172"/><path d="M232 84 L 232 112"/><path d="M318 300 C 324 320, 318 338, 304 350"/>
+ </g>
+</g>
+<g fill="#fff"><path d="M402 128 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/><path d="M110 236 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/></g>
+</svg>
+<span>Touche le dollar</span></button>
 <div class="wrap">
   <div class="top">
     <h1 id="title">Ce mois-ci</h1>
@@ -155,7 +193,7 @@ nav.tabs button[aria-selected=true]{color:var(--g);box-shadow:inset 0 3px 0 var(
   </section>
 
   <p class="status" id="status"></p>
-  <p class="status"><button id="imp">Importer mes anciennes notes</button></p>
+  <p class="status"><button id="fixB">Charges fixes</button> · <button id="imp">Importer mes anciennes notes</button></p>
 </div>
 
 <nav class="tabs" role="tablist">
@@ -166,8 +204,8 @@ nav.tabs button[aria-selected=true]{color:var(--g);box-shadow:inset 0 3px 0 var(
 
 <script>
 {
-const VERSION=8;const BUDGET=770,SWILE=200,HAMZA=0.6;
-const CATS={Courses:'#3fbf7f',Restaurant:'#e0662f',Transport:'#2f7fd1',Activités:'#c03a8f',Cadeaux:'#d9a400',Shopping:'#7a52d6',Santé:'#1aa39a',Abonnements:'#5b6b7a',Maison:'#8a6a3b',Voyages:'#0090c0',Soins:'#d1567a',Formation:'#3b5bd9',Virement:'#4a6b5d',Autre:'#9aa5a0'};
+const VERSION=10;const BUDGET=770,SWILE=200,HAMZA=0.6;
+const CATS={Courses:'#3fbf7f',Restaurant:'#e0662f',Transport:'#2f7fd1',Activités:'#c03a8f',Cadeaux:'#d9a400',Shopping:'#7a52d6',Santé:'#1aa39a',Abonnements:'#5b6b7a',Maison:'#8a6a3b',Voyages:'#0090c0',Soins:'#d1567a',Formation:'#3b5bd9',Virement:'#4a6b5d','Charges fixes':'#2b3a33',Autre:'#9aa5a0'};
 const KW={"Courses": "courses|course|carrefour|lidl|auchan|monoprix|monop|franprix|leclerc|intermarche|inter|picard|marche|supermarche|hypermarche|boulangerie|boulanger|pain|baguette|casino|geant|aldi|netto|leaderprice|leader|epicerie|epicier|primeur|boucherie|boucher|halal|biocoop|naturalia|lacompagniedesbio|superu|hyperu|systemeu|cora|match|spar|vival|proxi|g20|shopi|coccinelle|lafoirfouille|grandfrais|thiriet|metro|promocash|costco|tangfreres|paristore|asiatique|fromagerie|fromager|poissonnerie|poissonnier|traiteur|charcuterie|marchand|fruits|fruit|legumes|legume|viande|poulet|dinde|boeuf|agneau|steak|hache|poisson|saumon|thon|lait|yaourt|yaourts|fromage|beurre|creme|oeufs|oeuf|eau|sodas|soda|jus|coca|cereales|riz|pates|farine|sucre|huile|cafe moulu|capsules|dosettes|nespresso|the boite|chocolat|biscuits|gateaux|chips|conserves|surgeles|congeles|pizza surgelee|sauce|epices|dattes|miel|confiture|nutella|croissant|croissants|viennoiserie|viennoiseries|brioche|pain au chocolat|chocolatine|tarte|couches|papier toilette|sopalin|mouchoirs|dentifrice|savon|gel douche", "Restaurant": "resto|restos|restaurant|restau|restaurants|libanais|kebab|kebabs|sushi|sushis|maki|pizza|pizzas|pizzeria|burger|burgers|hamburger|mcdo|macdo|mcdonald|mcdonalds|bk|burgerking|quick|kfc|fiveguys|bigfernand|otacos|tacos|japonais|japon|chinois|chine|indien|indienne|naan|thai|thailandais|italien|italienne|pates resto|brunch|cafe|cafes|coffee|starbucks|columbus|pret|paul|brioche doree|lamie caline|ubereats|ubereat|uber eats|deliveroo|justeat|frichti|snack|grec|grecs|poke|pokebowl|bowl|ramen|udon|gyoza|dim sum|bao|crepe|crepes|crepier|crepiere|galette|gaufre|gaufres|glace|glaces|glacier|dessert|desserts|patisserie|patissier|bubble|bubbletea|tea|dejeuner|dej|diner|souper|sandwich|sandwichs|panini|bagel|wok|vietnamien|pho|bobun|coreen|bibimbap|turc|marocain|couscous|tajine|tagine|pastilla|burrito|burritos|mexicain|nachos|chicha|shisha|bar|bars|verre|verres|biere|bieres|pinte|cocktail|cocktails|mocktail|jus|boisson|boissons|gouter|apero|aperitif|chawarma|shawarma|falafel|houmous|mezze|tapas|tapa|poulet braise|chicken|wings|frites|fish|brasserie|bistrot|bistro|buffet|traiteur resto|cantine|self|crous|ru|restaurant universitaire|food|foodtruck|street food|boulangerie midi|formule|menu|cheesecake|donut|donuts|cookie|cookies|milkshake|smoothie|latte|cappuccino|espresso|matcha|chai|pancake|pancakes", "Transport": "navigo|metro|metros|uber|ubers|taxi|taxis|bolt|heetch|freenow|g7|marcel|lecab|essence|carburant|gasoil|diesel|sp95|sp98|plein|station|totalenergies|total|esso|bp|shell|train|trains|sncf|tgv|ouigo|inoui|ter|rer|intercites|eurostar|thalys|transilien|bus|tram|tramway|peage|peages|parking|parkings|stationnement|amende|pv|trottinette|trottinettes|velib|velo|velos|lime|dott|tier|voi|blablacar|flixbus|blablabus|ticket|tickets|carnet|transport|transports|ratp|navigo annuel|imagine r|lavage|garage|vidange|pneu|pneus|controle technique|reparation voiture|assurance auto|location voiture|getaround|ada|hertz|europcar|sixt|avis|covoiturage|autoroute", "Activités": "bowling|paddle|padel|tennis|badminton|squash|cinema|cine|cines|film|films|ugc|pathe|mk2|gaumont|musee|musees|louvre|orsay|concert|concerts|escape|escapegame|laser|lasergame|piscine|piscines|foot|football|five|urbansoccer|salle|salle de sport|sport|sports|basic fit|basicfit|fitness|neoness|onair|keepcool|expo|exposition|expositions|theatre|theatres|karting|kart|billard|flechettes|jeu|jeux|jeu video|playstation|xbox|nintendo|switch|steam|match|matchs|stade|spa|hammam|massage|sauna|parc|attraction|attractions|disney|disneyland|asterix|zoo|aquarium|soiree|soirees|boite|boite de nuit|club|festival|festivals|spectacle|spectacles|humour|standup|stand up|escalade|bloc|climbup|arkose|randonnee|rando|ski|patinoire|golf|minigolf|quiz|atelier|ateliers|cours de danse|danse|yoga|pilates|boxe|musculation|surf|plongee|kayak|canoe|velo location|balade|bateau|croisiere seine|visite|visites|guide visite|vr|realite virtuelle|arcade|karaoke|blindtest", "Cadeaux": "cadeau|cadeaux|anniversaire|anniv|anniversaires|fleurs|fleur|bouquet|bouquets|fleuriste|offert|offerte|offrir|mariage|mariages|naissance|bapteme|fete|fetes|noel|saint valentin|valentin|fete des meres|fete des peres|cagnotte|participation|pot commun|leetchi|lydia cagnotte|aid|aid el kebir|ramadan|cadeau naissance|carte cadeau", "Shopping": "vetement|vetements|habits|zara|hm|chaussure|chaussures|basket|baskets|sneakers|amazon|fnac|uniqlo|pull|pulls|jean|jeans|veste|vestes|manteau|manteaux|doudoune|tshirt|t shirt|tee shirt|chemise|chemises|pantalon|pantalons|short|jogging|survetement|sweat|hoodie|robe|jupe|costume|cravate|ceinture|chaussettes|calecons|boxer|sous vetements|pyjama|echarpe|bonnet|gants|casquette|decathlon|nike|adidas|puma|newbalance|asics|jordan|primark|mango|bershka|pullandbear|stradivarius|kiabi|celio|jules|galerieslafayette|printemps|bhv|sephora|lush|sac|sacs|sacoche|portefeuille|montre|montres|bijou|bijoux|bracelet|bague|collier|lunettes de soleil|livre|livres|roman|bd|manga|darty|boulanger|apple|iphone|ipad|mac|macbook|airpods|ecouteurs|casque|chargeur|cable|coque|samsung|ordinateur|pc|clavier|souris|ecran|disque|cdiscount|aliexpress|shein|temu|vinted|leboncoin|ebay|zalando|asos|backmarket", "Santé": "pharmacie|pharma|medecin|medecins|docteur|doc|medicament|medicaments|doctolib|dentiste|dentaire|ophtalmo|ophtalmologue|lunettes|lentilles|opticien|consultation|consultations|consult|generaliste|specialiste|kine|kines|kinesitherapeute|kinesitherapie|osteo|osteopathe|osteopathie|psy|psychologue|psychiatre|therapeute|therapie|analyse|analyses|prise de sang|laboratoire|labo|radio|radiographie|echographie|irm|scanner|hopital|urgence|urgences|clinique|mutuelle|ordonnance|vaccin|vaccins|dermato|dermatologue|gyneco|gynecologue|orthodontiste|orthophoniste|podologue|infirmier|infirmiere|sante|soin|soins medicaux|doliprane|paracetamol|ibuprofene|spray|sirop|pansement|preservatifs|test covid|depassement honoraires|franchise", "Abonnements": "spotify|netflix|forfait|abonnement|abonnements|abo|free|sfr|orange|bouygues|sosh|red|bandb|prixtel|youprice|icloud|google one|disney|disneyplus|prime|amazonprime|youtube|youtube premium|deezer|applemusic|canal|canalplus|mycanal|ocs|paramount|max|hbo|crunchyroll|dazn|bein|rmc|chatgpt|openai|claude|midjourney|adobe|photoshop|autocad|archicad|revit|sketchup|rhino|vray|lumion|office|microsoft365|notion|figma|canva|internet|box|fibre|telephone|mobile|carte sim|linkedin premium|tinder|bumble|hinge|salle abonnement|duolingo|audible|kindle", "Maison": "ikea|castorama|leroy|leroymerlin|brico|bricomarche|bricodepot|menage|lessive|adoucissant|liquide vaisselle|eponge|produits menagers|bricolage|outil|outils|action|gifi|maison|cuisine|vaisselle|meuble|meubles|deco|decoration|ampoule|ampoules|electricite|edf|engie|totalenergies elec|gaz|eau facture|assurance|assurance habitation|loyer|charges|laverie|lavomatic|pressing|serrurier|plombier|electricien|demenagement|carton|cartons|maisons du monde|but|conforama|but meuble|linge|draps|couette|oreiller|serviette|rideaux|plante|plantes|truffaut|jardinerie|poubelle", "Voyages": "hotel|hotels|airbnb|avion|avions|vol|vols|billet avion|booking|expedia|skyscanner|kayak|valise|valises|voyage|voyages|vacances|aeroport|bagage|bagages|visa|ryanair|easyjet|transavia|airarabia|royalairmaroc|ram|airfrance|vueling|volotea|wizz|lufthansa|auberge|hostel|camping|location vacances|excursion|souvenir|souvenirs|change devises|dirhams|roaming|esim|maroc|marrakech|casablanca|rabat|tanger|agadir|fes", "Soins": "coiffeur|coiffeuse|coiffure|barbier|barber|coupe|coupe de cheveux|degrade|barbe|parfum|parfums|cosmetique|cosmetiques|creme|cremes|shampoing|apres shampoing|gel|rasoir|lames|deodorant|deo|manucure|pedicure|epilation|esthetique|estheticienne|soin visage|masque|skincare|serum|hydratant|nocibe|marionnaud|yvesrocher|kiko", "Formation": "ecole|universite|fac|inscription|inscriptions|frais de scolarite|scolarite|hmonp|ensa|cours|formation|formations|stage|examen|concours|livre cours|manuel|imprimerie|impression|impressions|imprimer|photocopie|photocopies|reprographie|papeterie|fournitures|cahier|stylo|stylos|crayons|feutres|carnet|calque|maquette|maquettes|plotter|plot|traceur|tirage|tirages|carton plume|balsa|colle|cutter|regle|equerre|materiel archi|archi|architecture|ordre des architectes|cotisation", "Autre": ""};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
 const $=id=>document.getElementById(id);
@@ -178,10 +216,10 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const mLabel=m=>{const[y,mo]=m.split('-');return new Date(+y,+mo-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})};
 const shiftM=(m,k)=>{const[y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
 
-let items=[],debts=[],rules={},loaded=true;
+let items=[],debts=[],rules={},fixed=[],loaded=true;
 const KEY='mesdepenses.v1';
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');items=d.items||[];debts=d.debts||[];rules=d.rules||{}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({items,debts,rules}));return true}catch(e){toast('Mémoire du téléphone pleine : dépense non gardée');return false}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');items=d.items||[];debts=d.debts||[];rules=d.rules||{};fixed=d.fixed||[]}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({items,debts,rules,fixed}));return true}catch(e){toast('Mémoire du téléphone pleine : dépense non gardée');return false}}
 const db={doc(path){const[col,id]=path.split('/');return{
  async set(v){if(col==='settings'){rules=v.map;save();return}const arr=col==='debts'?debts:items;const k=arr.findIndex(x=>x.id===id);const r={id,...v};if(k<0)arr.push(r);else arr[k]=r;save();render()},
  async update(v){const arr=col==='debts'?debts:items;const x=arr.find(y=>y.id===id);if(x)Object.assign(x,v);save();render()},
@@ -228,6 +266,7 @@ async function add(kind,txt,who){
   }catch(e){toast('Pas enregistré, réessaie');return false}
 }
 
+const fixedFor=m=>fixed.filter(f=>f.since<=m&&(!f.until||m<=f.until));
 function sum(a){return a.reduce((s,i)=>s+realOf(i),0)}
 function byCat(list){const o={};list.forEach(i=>o[i.cat]=(o[i.cat]||0)+realOf(i));return Object.entries(o).sort((a,b)=>b[1]-a[1])}
 function hbars(el,entries,empty){
@@ -254,12 +293,13 @@ function render(){
   $('mlabel').textContent=mLabel(month);$('next').disabled=month>=today().slice(0,7);
   const inM=items.filter(i=>i.date&&i.date.slice(0,7)===month);
   const mois=inM.filter(i=>i.kind==='mois'),main=mois.filter(i=>i.pay!=='swile'),sw=mois.filter(i=>i.pay==='swile'),hz=mois.filter(i=>i.pay==='hamza');
-  const spent=sum(main),left=BUDGET-spent;
+  const fx=fixedFor(month),fxT=fx.reduce((s,f)=>s+f.amount,0);
+  const spent=sum(main),left=BUDGET-fxT-spent;
   $('left').textContent=eur(left);$('gauge').classList.toggle('over',left<0);
   const dim=new Date(+month.slice(0,4),+month.slice(5),0).getDate(),isCur=month===today().slice(0,7),dl=isCur?dim-new Date().getDate()+1:0;
-  $('gsub').innerHTML='<span>Dépensé '+eur(spent)+'</span>'+(isCur&&left>0?'<span>soit '+eur(left/dl)+' par jour sur '+dl+' j</span>':'');
+  $('gsub').innerHTML='<span>Dépensé '+eur(spent)+'</span>'+(fxT?'<span>Charges fixes '+eur(fxT)+'</span>':'')+(isCur&&left>0?'<span>soit '+eur(left/dl)+' par jour sur '+dl+' j</span>':'');
   const cats=byCat(main);
-  $('gbar').innerHTML=cats.map(([c,v])=>'<i style="width:'+(v/Math.max(BUDGET,spent)*100)+'%;background:'+CATS[c]+'" title="'+esc(c)+'"></i>').join('');
+  $('gbar').innerHTML=(fxT?'<i style="width:'+(fxT/Math.max(BUDGET,spent+fxT)*100)+'%;background:rgba(255,255,255,.55)" title="Charges fixes"></i>':'')+cats.map(([c,v])=>'<i style="width:'+(v/Math.max(BUDGET,spent+fxT)*100)+'%;background:'+CATS[c]+'" title="'+esc(c)+'"></i>').join('');
   $('gleg').innerHTML=cats.slice(0,5).map(([c,v])=>'<span><b style="background:'+CATS[c]+'"></b>'+esc(c)+' '+eur(v)+'</span>').join('');
   const swS=sum(sw);$('swLeft').textContent=eur(SWILE-swS);$('swBar').style.width=Math.min(100,swS/SWILE*100)+'%';
   const hzP=hz.reduce((s,i)=>s+i.amount,0),hzR=sum(hz);$('hzReal').textContent=eur(hzR);$('hzSub').textContent='réels sur '+eur(hzP)+' payés';$('hzBar').style.width=hzP?'60%':'0';
@@ -271,7 +311,7 @@ function render(){
   const open=debts.filter(d=>!d.done);$('debtTot').textContent=open.length?'· '+eur(open.reduce((s,d)=>s+d.amount,0)):'';
   $('lDebt').innerHTML=debts.length?[...debts].sort((a,b)=>a.done-b.done||b.date.localeCompare(a.date)).map(d=>'<div class="debt'+(d.done?' done':'')+'"><span><div class="lbl">'+esc(d.who)+' · '+esc(d.label)+'</div><div class="cat">'+new Date(d.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})+'</div></span><span class="amt">'+eur(d.amount)+'</span><button data-debt="'+esc(d.id)+'">'+(d.done?'Annuler':'Remboursé')+'</button></div>').join(''):'<p class="empty">Personne ne te doit rien.</p>';
   $('bTitle').textContent='Où part l’argent en '+mLabel(month);
-  hbars($('bCats'),byCat(mois),'Pas encore de dépenses ce mois-ci.');
+  {const bc=byCat(mois);if(fxT){bc.push(['Charges fixes',fxT]);bc.sort((a,b)=>b[1]-a[1])}hbars($('bCats'),bc,'Pas encore de dépenses ce mois-ci.')}
   const ms=[];for(let k=11;k>=0;k--)ms.push(shiftM(month,-k));
   const vals=ms.map(m=>sum(items.filter(i=>i.kind==='mois'&&i.pay!=='swile'&&i.date.slice(0,7)===m))),mx=Math.max(BUDGET,...vals);
   $('bMonths').innerHTML=ms.map((m,k)=>'<div class="'+(m===month?'cur':'')+'"><b>'+(vals[k]?Math.round(vals[k]):'')+'</b><i style="height:'+(vals[k]/mx*100)+'%"></i></div>').join('');
@@ -331,6 +371,25 @@ function importSheet(){
   sh.addEventListener('click',e=>{if(e.target===sh)sh.remove()});
   sh.querySelector('#nOk').onclick=()=>{const t=Date.now();found.forEach((r,i)=>{const id=t.toString(36)+'i'+i;if(r.kind==='dette')debts.push({id,who:r.who,amount:r.amount,label:r.label,date:r.date,done:false,imp:t});else items.push({id,ts:t+i,imp:t,...r})});if(save()){toast(found.length+' dépenses importées');sh.remove();render()}};
 }
+
+function fixedSheet(){
+  const sh=document.createElement('div');sh.className='sheet';document.body.appendChild(sh);
+  const cur=today().slice(0,7);
+  const draw=()=>{const act=fixedFor(cur),tot=act.reduce((s,f)=>s+f.amount,0);
+    sh.innerHTML='<div><h2 style="margin-top:0">Charges fixes</h2><p class="hint">Retirées des 770 € chaque mois, à partir du mois où tu les ajoutes. Les mois passés ne changent pas.</p>'+
+    (act.length?act.map(f=>'<div class="debt"><span><div class="lbl">'+esc(f.label)+'</div><div class="cat">depuis '+esc(mLabel(f.since))+'</div></span><span class="amt">'+eur(f.amount)+'</span><button data-fdel="'+esc(f.id)+'">Retirer</button></div>').join(''):'<p class="empty">Aucune charge fixe pour l’instant.</p>')+
+    '<p class="hint" style="font-weight:600">Total : '+eur(tot)+' par mois · il te reste '+eur(BUDGET-tot)+' à dépenser</p>'+
+    '<form id="fxF" class="row" style="margin-top:12px" autocomplete="off"><input id="fxI" placeholder="50 électricité" aria-label="Montant et nom de la charge" style="flex:1;font:16px Inter,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button type="submit" style="padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600">Ajouter</button></form>'+
+    '<div class="acts"><button id="fxX">Fermer</button></div></div>';
+    sh.querySelector('#fxX').onclick=()=>sh.remove();
+    sh.querySelector('#fxF').onsubmit=e=>{e.preventDefault();const p=parse(sh.querySelector('#fxI').value);if(!p){toast('Écris le montant puis le nom, ex. « 50 électricité »');return}
+      fixed.push({id:Date.now().toString(36),label:p.label,amount:p.amount,since:cur});save();render();draw()};
+    sh.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const f=fixed.find(x=>x.id===b.dataset.fdel);if(!f)return;
+      if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sûr ?';return}
+      if(f.since===cur)fixed=fixed.filter(x=>x!==f);else f.until=shiftM(cur,-1);save();render();draw()});
+  };
+  sh.addEventListener('click',e=>{if(e.target===sh)sh.remove()});draw();
+}
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
 
 function editSheet(id){
@@ -361,9 +420,10 @@ $('payChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(
 $('epMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;epMode=b.dataset.m;document.querySelectorAll('#epMode button').forEach(c=>c.setAttribute('aria-pressed',c===b));$('iWho').hidden=epMode!=='dette';$('iEp').placeholder=epMode==='dette'?'45 place de concert':'250 cadeau maman';$('hEp').textContent=epMode==='dette'?'Avancé depuis ton épargne, à te rembourser.':'Cadeaux, activités, voyages : tout ce qui ne sort pas des 770 €.'});
 $('fMois').addEventListener('submit',async e=>{e.preventDefault();const i=$('iMois');if(await add('mois',i.value))i.value=''});
 $('fEp').addEventListener('submit',async e=>{e.preventDefault();const i=$('iEp');if(epMode==='dette'&&!$('iWho').value.trim()){toast('Indique qui te doit');$('iWho').focus();return}if(await add(epMode==='dette'?'dette':'epargne',i.value,$('iWho').value)){i.value='';$('iWho').value=''}});
-document.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)editSheet(it.dataset.id);if(e.target.id==='imp')importSheet();const d=e.target.closest('[data-debt]');if(d&&db){const x=debts.find(y=>y.id===d.dataset.debt);if(x)db.doc('debts/'+x.id).update({done:!x.done}).catch(()=>toast('Pas enregistré'))}});
+document.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)editSheet(it.dataset.id);if(e.target.id==='imp')importSheet();if(e.target.id==='fixB')fixedSheet();const d=e.target.closest('[data-debt]');if(d&&db){const x=debts.find(y=>y.id===d.dataset.debt);if(x)db.doc('debts/'+x.id).update({done:!x.done}).catch(()=>toast('Pas enregistré'))}});
 
 load();render();
+{const sp=$('splash');sp.addEventListener('click',()=>{view='mois';month=today().slice(0,7);render();scrollTo(0,0);sp.classList.add('out');setTimeout(()=>sp.hidden=true,400)})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});

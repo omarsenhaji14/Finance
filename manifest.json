@@ -1,1 +1,1 @@
-{"name":"Mes dépenses","short_name":"Dépenses","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#0d6b4c","lang":"fr","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{"name":"Mes dépenses","short_name":"Dépenses","start_url":"./","scope":"./","display":"standalone","background_color":"#083d2c","theme_color":"#0d6b4c","lang":"fr","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
