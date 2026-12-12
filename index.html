@@ -488,7 +488,7 @@ function debtSheet(id){
 }
 
 /* ---- Sauvegarde en ligne (Supabase, sans librairie) ---- */
-const SB_URL='__SB_URL__',SB_KEY='sb_publishable_cEd5JRaizjhmp_bMmzWQ5g_73wm5hhG',AKEY='mesdepenses.auth';
+const SB_URL='https://ogscsznrtaisifhkuujv.supabase.co',SB_KEY='sb_publishable_cEd5JRaizjhmp_bMmzWQ5g_73wm5hhG',AKEY='mesdepenses.auth';
 let auth=null,pushT=null,syncState='';
 try{auth=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}
 const saveAuth=()=>{try{auth?localStorage.setItem(AKEY,JSON.stringify(auth)):localStorage.removeItem(AKEY)}catch(e){}};
