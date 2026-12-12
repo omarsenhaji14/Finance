@@ -95,8 +95,14 @@ nav.tabs button[aria-selected=true]{color:var(--g);box-shadow:inset 0 3px 0 var(
 @media(prefers-reduced-motion:no-preference){.bar i,.hrow .t i,.cols i{transition:width .4s,height .4s}}
 #splash{position:fixed;inset:0;z-index:50;border:0;padding:0;margin:0;background:radial-gradient(circle at 50% 45%,#14855f,#083d2c 75%);cursor:pointer;display:block;width:100%;height:100%}
 #splash svg{position:absolute;inset:0;width:100%;height:100%}
-#splash svg>rect{fill:transparent}
-#splash span{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font:600 16px Inter,system-ui,sans-serif;opacity:.85}
+#splash svg .bg{fill:transparent}
+#rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#rain i{position:absolute;top:-80px;display:block;font-style:normal;will-change:transform;animation:fall var(--d) cubic-bezier(.4,.05,.7,1) var(--w) forwards}
+@keyframes fall{to{transform:translate3d(var(--x),calc(100vh + 160px),0) rotate(var(--r))}}
+.coin{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7a0,#ffc400 55%,#c98a00);border:3px solid #0b0b0b;color:#7a4f00;font:800 20px/32px Inter,sans-serif;text-align:center}
+.bill{width:74px;height:38px;border-radius:5px;background:#3fbf7f;border:3px solid #0b0b0b;color:#0b3d27;font:800 20px/32px Inter,sans-serif;text-align:center;box-shadow:inset 0 0 0 4px #9fe3bf}
+.bag{width:58px;height:62px}
+#splash span{position:absolute;left:0;right:0;top:calc(48px + env(safe-area-inset-top,0px));text-align:center;color:#fff;font:600 16px Inter,system-ui,sans-serif;opacity:.85}
 [hidden]{display:none!important}
 #splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){#splash{transition:opacity .35s,transform .35s}#splash .drip rect{animation:drip 1.2s ease-out both;transform-box:fill-box;transform-origin:top}}
@@ -104,36 +110,73 @@ nav.tabs button[aria-selected=true]{color:var(--g);box-shadow:inset 0 3px 0 var(
 </style>
 </head><body>
 
-<button id="splash" aria-label="Entrer dans l’appli"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<button id="splash" aria-label="Entrer dans l’appli"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <defs>
-<linearGradient id="sp" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="430"><stop offset="0" stop-color="#fff36b"/><stop offset=".55" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
-<radialGradient id="wall" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#14855f"/><stop offset="1" stop-color="#083d2c"/></radialGradient>
+<radialGradient id="wall" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#16916a"/><stop offset="1" stop-color="#073727"/></radialGradient>
+<linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2414"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="200"><stop offset="0" stop-color="#fff36b"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
 </defs>
-<rect width="512" height="512" fill="url(#wall)"/>
-<g fill="#000" opacity=".18"><circle cx="90" cy="110" r="38"/><circle cx="430" cy="400" r="52"/><circle cx="410" cy="90" r="20"/><circle cx="70" cy="420" r="26"/></g>
-<g fill="#fff" opacity=".55"><circle cx="128" cy="148" r="3"/><circle cx="398" cy="170" r="2.5"/><circle cx="372" cy="128" r="4"/><circle cx="140" cy="372" r="2.5"/><circle cx="388" cy="352" r="3"/><circle cx="118" cy="300" r="2"/><circle cx="404" cy="260" r="2"/><circle cx="160" cy="118" r="2"/></g>
-<g transform="rotate(-9 256 256)" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <g stroke="#0b0b0b" stroke-width="86">
-  <path d="M338 168 C 312 128, 186 120, 182 192 C 178 256, 334 250, 334 322 C 334 398, 206 404, 166 352"/>
-  <path d="M240 70 L 240 140"/><path d="M240 378 L 240 446"/>
+<rect class="bg" width="512" height="512" fill="url(#wall)"/>
+<g class="bgdeco">
+ <g fill="#000" opacity=".16"><circle cx="70" cy="90" r="40"/><circle cx="450" cy="150" r="30"/><circle cx="60" cy="330" r="22"/></g>
+ <g transform="rotate(-12 420 120)" stroke-linecap="round" fill="none">
+  <path d="M452 86 C 440 66, 396 64, 394 92 C 392 118, 450 116, 450 142 C 450 170, 404 172, 390 152" stroke="#0b0b0b" stroke-width="30"/>
+  <path d="M420 54 L 420 184" stroke="#0b0b0b" stroke-width="30"/>
+  <path d="M452 86 C 440 66, 396 64, 394 92 C 392 118, 450 116, 450 142 C 450 170, 404 172, 390 152" stroke="url(#gold)" stroke-width="18"/>
+  <path d="M420 54 L 420 184" stroke="url(#gold)" stroke-width="18"/>
+  <rect x="413" y="180" width="14" height="30" rx="7" fill="#ffb000"/>
  </g>
- <g class="drip" fill="#0b0b0b" stroke="none">
-  <rect x="219" y="430" width="42" height="66" rx="21"/><rect x="300" y="350" width="34" height="60" rx="17"/><rect x="150" y="330" width="34" height="76" rx="17"/>
- </g>
- <g stroke="url(#sp)" stroke-width="58">
-  <path d="M338 168 C 312 128, 186 120, 182 192 C 178 256, 334 250, 334 322 C 334 398, 206 404, 166 352"/>
-  <path d="M240 70 L 240 140"/><path d="M240 378 L 240 446"/>
- </g>
- <g class="drip" fill="#ff9f1c" stroke="none">
-  <rect x="230" y="432" width="20" height="56" rx="10"/><rect x="308" y="352" width="18" height="50" rx="9"/><rect x="158" y="334" width="18" height="64" rx="9"/>
- </g>
- <g stroke="#fff" stroke-width="9" opacity=".9">
-  <path d="M310 150 C 280 136, 222 140, 208 172"/><path d="M232 84 L 232 112"/><path d="M318 300 C 324 320, 318 338, 304 350"/>
- </g>
+ <g fill="#ff5fa2"><circle cx="96" cy="160" r="6"/><rect x="90" y="160" width="12" height="40" rx="6"/><circle cx="128" cy="120" r="4"/></g>
+ <g fill="#fff" opacity=".6"><circle cx="150" cy="70" r="3"/><circle cx="360" cy="60" r="2.5"/><circle cx="470" cy="260" r="3"/><circle cx="40" cy="230" r="2.5"/></g>
 </g>
-<g fill="#fff"><path d="M402 128 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/><path d="M110 236 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/></g>
+<g stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+ <!-- jacket -->
+ <path d="M34 520 C 44 432, 116 398, 196 388 L 316 388 C 396 398, 468 432, 478 520 Z" fill="#d8bf8c"/>
+ <path d="M196 388 L 256 470 L 316 388 Z" fill="#f4f4f0"/>
+ <path d="M256 470 L 256 520" fill="none" stroke-width="6"/>
+ <path d="M190 386 L 168 430 L 236 448 Z" fill="#b9985f"/>
+ <path d="M322 386 L 344 430 L 276 448 Z" fill="#b9985f"/>
+ <rect x="120" y="462" width="44" height="10" rx="3" fill="#b9985f" stroke-width="5"/>
+ <!-- neck -->
+ <path d="M220 330 L 220 392 C 236 410, 276 410, 292 392 L 292 330 Z" fill="#dcae86"/>
+ <!-- ears -->
+ <ellipse cx="164" cy="262" rx="17" ry="24" fill="#e6b994"/><ellipse cx="348" cy="262" rx="17" ry="24" fill="#e6b994"/>
+ <!-- head -->
+ <path d="M168 210 C 166 150, 346 150, 344 210 L 346 270 C 346 340, 306 378, 256 378 C 206 378, 166 340, 166 270 Z" fill="#e8bd98"/>
+</g>
+<!-- chain -->
+<path d="M222 396 C 236 418, 276 418, 290 396" fill="none" stroke="#f2c230" stroke-width="4"/>
+<!-- beard -->
+<path d="M168 246 C 168 330, 206 380, 256 380 C 306 380, 344 330, 344 246 C 338 284, 322 300, 304 304 C 292 294, 274 290, 256 292 C 238 290, 220 294, 208 304 C 190 300, 174 284, 168 246 Z" fill="#1c1917" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"/>
+<ellipse cx="256" cy="324" rx="21" ry="8" fill="#c7867a" stroke="#0b0b0b" stroke-width="4"/>
+<path d="M248 344 L 256 356 L 264 344" fill="#1c1917" stroke="none"/>
+<!-- nose -->
+<path d="M256 250 C 252 270, 244 282, 246 290 C 252 294, 262 294, 268 290" fill="none" stroke="#9c6e52" stroke-width="5" stroke-linecap="round"/>
+<!-- glasses -->
+<g stroke="#0b0b0b" stroke-width="10" stroke-linejoin="round">
+ <path d="M168 238 L 186 238 M 326 238 L 344 238" fill="none"/>
+ <circle cx="218" cy="248" r="34" fill="url(#lens)"/><circle cx="294" cy="248" r="34" fill="url(#lens)"/>
+ <path d="M250 240 C 254 234, 258 234, 262 240" fill="none"/>
+</g>
+<path d="M200 232 C 206 226, 216 224, 224 226" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M276 232 C 282 226, 292 224, 300 226" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<!-- cap -->
+<g transform="translate(0 -12)">
+<g stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round">
+ <path d="M160 214 C 154 110, 358 110, 352 214 Z" fill="#161616"/>
+ <path d="M150 212 C 200 192, 312 192, 362 212 C 344 232, 168 232, 150 212 Z" fill="#232323"/>
+</g>
+<path d="M200 150 C 220 132, 292 132, 312 150" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(256 170) rotate(-6)" stroke-linecap="round" fill="none">
+ <circle r="30" fill="#efe3c2" stroke="#0b0b0b" stroke-width="5"/>
+ <path d="M10 -10 C 6 -18, -12 -18, -12 -8 C -12 2, 12 0, 12 10 C 12 20, -8 20, -12 12" stroke="#161616" stroke-width="7"/>
+ <path d="M0 -24 L 0 24" stroke="#161616" stroke-width="5"/>
+</g>
+</g>
+<!-- paint drips under cap brim -->
+<g fill="#161616" transform="translate(0 -12)"><rect x="196" y="222" width="8" height="18" rx="4"/><rect x="318" y="220" width="7" height="14" rx="3.5"/></g>
 </svg>
-<span>Touche le dollar</span></button>
+<div id="rain" aria-hidden="true"></div><span>Touche pour entrer</span></button>
 <div class="wrap">
   <div class="top">
     <h1 id="title">Ce mois-ci</h1>
@@ -204,7 +247,7 @@ nav.tabs button[aria-selected=true]{color:var(--g);box-shadow:inset 0 3px 0 var(
 
 <script>
 {
-const VERSION=10;const BUDGET=770,SWILE=200,HAMZA=0.6;
+const VERSION=11;const BUDGET=770,SWILE=200,HAMZA=0.6;
 const CATS={Courses:'#3fbf7f',Restaurant:'#e0662f',Transport:'#2f7fd1',Activités:'#c03a8f',Cadeaux:'#d9a400',Shopping:'#7a52d6',Santé:'#1aa39a',Abonnements:'#5b6b7a',Maison:'#8a6a3b',Voyages:'#0090c0',Soins:'#d1567a',Formation:'#3b5bd9',Virement:'#4a6b5d','Charges fixes':'#2b3a33',Autre:'#9aa5a0'};
 const KW={"Courses": "courses|course|carrefour|lidl|auchan|monoprix|monop|franprix|leclerc|intermarche|inter|picard|marche|supermarche|hypermarche|boulangerie|boulanger|pain|baguette|casino|geant|aldi|netto|leaderprice|leader|epicerie|epicier|primeur|boucherie|boucher|halal|biocoop|naturalia|lacompagniedesbio|superu|hyperu|systemeu|cora|match|spar|vival|proxi|g20|shopi|coccinelle|lafoirfouille|grandfrais|thiriet|metro|promocash|costco|tangfreres|paristore|asiatique|fromagerie|fromager|poissonnerie|poissonnier|traiteur|charcuterie|marchand|fruits|fruit|legumes|legume|viande|poulet|dinde|boeuf|agneau|steak|hache|poisson|saumon|thon|lait|yaourt|yaourts|fromage|beurre|creme|oeufs|oeuf|eau|sodas|soda|jus|coca|cereales|riz|pates|farine|sucre|huile|cafe moulu|capsules|dosettes|nespresso|the boite|chocolat|biscuits|gateaux|chips|conserves|surgeles|congeles|pizza surgelee|sauce|epices|dattes|miel|confiture|nutella|croissant|croissants|viennoiserie|viennoiseries|brioche|pain au chocolat|chocolatine|tarte|couches|papier toilette|sopalin|mouchoirs|dentifrice|savon|gel douche", "Restaurant": "resto|restos|restaurant|restau|restaurants|libanais|kebab|kebabs|sushi|sushis|maki|pizza|pizzas|pizzeria|burger|burgers|hamburger|mcdo|macdo|mcdonald|mcdonalds|bk|burgerking|quick|kfc|fiveguys|bigfernand|otacos|tacos|japonais|japon|chinois|chine|indien|indienne|naan|thai|thailandais|italien|italienne|pates resto|brunch|cafe|cafes|coffee|starbucks|columbus|pret|paul|brioche doree|lamie caline|ubereats|ubereat|uber eats|deliveroo|justeat|frichti|snack|grec|grecs|poke|pokebowl|bowl|ramen|udon|gyoza|dim sum|bao|crepe|crepes|crepier|crepiere|galette|gaufre|gaufres|glace|glaces|glacier|dessert|desserts|patisserie|patissier|bubble|bubbletea|tea|dejeuner|dej|diner|souper|sandwich|sandwichs|panini|bagel|wok|vietnamien|pho|bobun|coreen|bibimbap|turc|marocain|couscous|tajine|tagine|pastilla|burrito|burritos|mexicain|nachos|chicha|shisha|bar|bars|verre|verres|biere|bieres|pinte|cocktail|cocktails|mocktail|jus|boisson|boissons|gouter|apero|aperitif|chawarma|shawarma|falafel|houmous|mezze|tapas|tapa|poulet braise|chicken|wings|frites|fish|brasserie|bistrot|bistro|buffet|traiteur resto|cantine|self|crous|ru|restaurant universitaire|food|foodtruck|street food|boulangerie midi|formule|menu|cheesecake|donut|donuts|cookie|cookies|milkshake|smoothie|latte|cappuccino|espresso|matcha|chai|pancake|pancakes", "Transport": "navigo|metro|metros|uber|ubers|taxi|taxis|bolt|heetch|freenow|g7|marcel|lecab|essence|carburant|gasoil|diesel|sp95|sp98|plein|station|totalenergies|total|esso|bp|shell|train|trains|sncf|tgv|ouigo|inoui|ter|rer|intercites|eurostar|thalys|transilien|bus|tram|tramway|peage|peages|parking|parkings|stationnement|amende|pv|trottinette|trottinettes|velib|velo|velos|lime|dott|tier|voi|blablacar|flixbus|blablabus|ticket|tickets|carnet|transport|transports|ratp|navigo annuel|imagine r|lavage|garage|vidange|pneu|pneus|controle technique|reparation voiture|assurance auto|location voiture|getaround|ada|hertz|europcar|sixt|avis|covoiturage|autoroute", "Activités": "bowling|paddle|padel|tennis|badminton|squash|cinema|cine|cines|film|films|ugc|pathe|mk2|gaumont|musee|musees|louvre|orsay|concert|concerts|escape|escapegame|laser|lasergame|piscine|piscines|foot|football|five|urbansoccer|salle|salle de sport|sport|sports|basic fit|basicfit|fitness|neoness|onair|keepcool|expo|exposition|expositions|theatre|theatres|karting|kart|billard|flechettes|jeu|jeux|jeu video|playstation|xbox|nintendo|switch|steam|match|matchs|stade|spa|hammam|massage|sauna|parc|attraction|attractions|disney|disneyland|asterix|zoo|aquarium|soiree|soirees|boite|boite de nuit|club|festival|festivals|spectacle|spectacles|humour|standup|stand up|escalade|bloc|climbup|arkose|randonnee|rando|ski|patinoire|golf|minigolf|quiz|atelier|ateliers|cours de danse|danse|yoga|pilates|boxe|musculation|surf|plongee|kayak|canoe|velo location|balade|bateau|croisiere seine|visite|visites|guide visite|vr|realite virtuelle|arcade|karaoke|blindtest", "Cadeaux": "cadeau|cadeaux|anniversaire|anniv|anniversaires|fleurs|fleur|bouquet|bouquets|fleuriste|offert|offerte|offrir|mariage|mariages|naissance|bapteme|fete|fetes|noel|saint valentin|valentin|fete des meres|fete des peres|cagnotte|participation|pot commun|leetchi|lydia cagnotte|aid|aid el kebir|ramadan|cadeau naissance|carte cadeau", "Shopping": "vetement|vetements|habits|zara|hm|chaussure|chaussures|basket|baskets|sneakers|amazon|fnac|uniqlo|pull|pulls|jean|jeans|veste|vestes|manteau|manteaux|doudoune|tshirt|t shirt|tee shirt|chemise|chemises|pantalon|pantalons|short|jogging|survetement|sweat|hoodie|robe|jupe|costume|cravate|ceinture|chaussettes|calecons|boxer|sous vetements|pyjama|echarpe|bonnet|gants|casquette|decathlon|nike|adidas|puma|newbalance|asics|jordan|primark|mango|bershka|pullandbear|stradivarius|kiabi|celio|jules|galerieslafayette|printemps|bhv|sephora|lush|sac|sacs|sacoche|portefeuille|montre|montres|bijou|bijoux|bracelet|bague|collier|lunettes de soleil|livre|livres|roman|bd|manga|darty|boulanger|apple|iphone|ipad|mac|macbook|airpods|ecouteurs|casque|chargeur|cable|coque|samsung|ordinateur|pc|clavier|souris|ecran|disque|cdiscount|aliexpress|shein|temu|vinted|leboncoin|ebay|zalando|asos|backmarket", "Santé": "pharmacie|pharma|medecin|medecins|docteur|doc|medicament|medicaments|doctolib|dentiste|dentaire|ophtalmo|ophtalmologue|lunettes|lentilles|opticien|consultation|consultations|consult|generaliste|specialiste|kine|kines|kinesitherapeute|kinesitherapie|osteo|osteopathe|osteopathie|psy|psychologue|psychiatre|therapeute|therapie|analyse|analyses|prise de sang|laboratoire|labo|radio|radiographie|echographie|irm|scanner|hopital|urgence|urgences|clinique|mutuelle|ordonnance|vaccin|vaccins|dermato|dermatologue|gyneco|gynecologue|orthodontiste|orthophoniste|podologue|infirmier|infirmiere|sante|soin|soins medicaux|doliprane|paracetamol|ibuprofene|spray|sirop|pansement|preservatifs|test covid|depassement honoraires|franchise", "Abonnements": "spotify|netflix|forfait|abonnement|abonnements|abo|free|sfr|orange|bouygues|sosh|red|bandb|prixtel|youprice|icloud|google one|disney|disneyplus|prime|amazonprime|youtube|youtube premium|deezer|applemusic|canal|canalplus|mycanal|ocs|paramount|max|hbo|crunchyroll|dazn|bein|rmc|chatgpt|openai|claude|midjourney|adobe|photoshop|autocad|archicad|revit|sketchup|rhino|vray|lumion|office|microsoft365|notion|figma|canva|internet|box|fibre|telephone|mobile|carte sim|linkedin premium|tinder|bumble|hinge|salle abonnement|duolingo|audible|kindle", "Maison": "ikea|castorama|leroy|leroymerlin|brico|bricomarche|bricodepot|menage|lessive|adoucissant|liquide vaisselle|eponge|produits menagers|bricolage|outil|outils|action|gifi|maison|cuisine|vaisselle|meuble|meubles|deco|decoration|ampoule|ampoules|electricite|edf|engie|totalenergies elec|gaz|eau facture|assurance|assurance habitation|loyer|charges|laverie|lavomatic|pressing|serrurier|plombier|electricien|demenagement|carton|cartons|maisons du monde|but|conforama|but meuble|linge|draps|couette|oreiller|serviette|rideaux|plante|plantes|truffaut|jardinerie|poubelle", "Voyages": "hotel|hotels|airbnb|avion|avions|vol|vols|billet avion|booking|expedia|skyscanner|kayak|valise|valises|voyage|voyages|vacances|aeroport|bagage|bagages|visa|ryanair|easyjet|transavia|airarabia|royalairmaroc|ram|airfrance|vueling|volotea|wizz|lufthansa|auberge|hostel|camping|location vacances|excursion|souvenir|souvenirs|change devises|dirhams|roaming|esim|maroc|marrakech|casablanca|rabat|tanger|agadir|fes", "Soins": "coiffeur|coiffeuse|coiffure|barbier|barber|coupe|coupe de cheveux|degrade|barbe|parfum|parfums|cosmetique|cosmetiques|creme|cremes|shampoing|apres shampoing|gel|rasoir|lames|deodorant|deo|manucure|pedicure|epilation|esthetique|estheticienne|soin visage|masque|skincare|serum|hydratant|nocibe|marionnaud|yvesrocher|kiko", "Formation": "ecole|universite|fac|inscription|inscriptions|frais de scolarite|scolarite|hmonp|ensa|cours|formation|formations|stage|examen|concours|livre cours|manuel|imprimerie|impression|impressions|imprimer|photocopie|photocopies|reprographie|papeterie|fournitures|cahier|stylo|stylos|crayons|feutres|carnet|calque|maquette|maquettes|plotter|plot|traceur|tirage|tirages|carton plume|balsa|colle|cutter|regle|equerre|materiel archi|archi|architecture|ordre des architectes|cotisation", "Autre": ""};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
@@ -224,7 +267,7 @@ const db={doc(path){const[col,id]=path.split('/');return{
  async set(v){if(col==='settings'){rules=v.map;save();return}const arr=col==='debts'?debts:items;const k=arr.findIndex(x=>x.id===id);const r={id,...v};if(k<0)arr.push(r);else arr[k]=r;save();render()},
  async update(v){const arr=col==='debts'?debts:items;const x=arr.find(y=>y.id===id);if(x)Object.assign(x,v);save();render()},
  async delete(){if(col==='debts')debts=debts.filter(x=>x.id!==id);else items=items.filter(x=>x.id!==id);save();render()}}}};
-let view='mois',month=today().slice(0,7),pay='courant',epMode='dep';
+let showOld=false;let view='mois',month=today().slice(0,7),pay='courant',epMode='dep';
 try{const v=localStorage.getItem('dep.view');if(v)view=v}catch(e){}
 
 function guess(label){
@@ -309,7 +352,8 @@ function render(){
   $('epSub').innerHTML='<span>Ce mois : '+eur(sum(epM))+'</span>'+(byCat(epY)[0]?'<span>Surtout : '+esc(byCat(epY)[0][0])+'</span>':'');
   $('lEp').innerHTML=listHTML(epM,false);
   const open=debts.filter(d=>!d.done);$('debtTot').textContent=open.length?'· '+eur(open.reduce((s,d)=>s+d.amount,0)):'';
-  $('lDebt').innerHTML=debts.length?[...debts].sort((a,b)=>a.done-b.done||b.date.localeCompare(a.date)).map(d=>'<div class="debt'+(d.done?' done':'')+'"><span><div class="lbl">'+esc(d.who)+' · '+esc(d.label)+'</div><div class="cat">'+new Date(d.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})+'</div></span><span class="amt">'+eur(d.amount)+'</span><button data-debt="'+esc(d.id)+'">'+(d.done?'Annuler':'Remboursé')+'</button></div>').join(''):'<p class="empty">Personne ne te doit rien.</p>';
+  const recentDone=d=>!d.done||(d.doneAt&&Date.now()-d.doneAt<30*864e5);const oldN=debts.filter(d=>!recentDone(d)).length;const shown=showOld?debts:debts.filter(recentDone);
+  $('lDebt').innerHTML=(shown.length?[...shown].sort((a,b)=>a.done-b.done||b.date.localeCompare(a.date)).map(d=>'<div class="debt'+(d.done?' done':'')+'"><span><div class="lbl">'+esc(d.who)+' · '+esc(d.label)+'</div><div class="cat">'+new Date(d.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})+'</div></span><span class="amt">'+eur(d.amount)+'</span><button data-debt="'+esc(d.id)+'">'+(d.done?'Annuler':'Remboursé')+'</button></div>').join(''):'<p class="empty">Personne ne te doit rien.</p>')+(oldN?'<p class="status" style="margin-top:8px"><button id="oldD">'+(showOld?'Masquer':'Voir')+' les remboursements anciens ('+oldN+')</button></p>':'');
   $('bTitle').textContent='Où part l’argent en '+mLabel(month);
   {const bc=byCat(mois);if(fxT){bc.push(['Charges fixes',fxT]);bc.sort((a,b)=>b[1]-a[1])}hbars($('bCats'),bc,'Pas encore de dépenses ce mois-ci.')}
   const ms=[];for(let k=11;k>=0;k--)ms.push(shiftM(month,-k));
@@ -420,10 +464,18 @@ $('payChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(
 $('epMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;epMode=b.dataset.m;document.querySelectorAll('#epMode button').forEach(c=>c.setAttribute('aria-pressed',c===b));$('iWho').hidden=epMode!=='dette';$('iEp').placeholder=epMode==='dette'?'45 place de concert':'250 cadeau maman';$('hEp').textContent=epMode==='dette'?'Avancé depuis ton épargne, à te rembourser.':'Cadeaux, activités, voyages : tout ce qui ne sort pas des 770 €.'});
 $('fMois').addEventListener('submit',async e=>{e.preventDefault();const i=$('iMois');if(await add('mois',i.value))i.value=''});
 $('fEp').addEventListener('submit',async e=>{e.preventDefault();const i=$('iEp');if(epMode==='dette'&&!$('iWho').value.trim()){toast('Indique qui te doit');$('iWho').focus();return}if(await add(epMode==='dette'?'dette':'epargne',i.value,$('iWho').value)){i.value='';$('iWho').value=''}});
-document.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)editSheet(it.dataset.id);if(e.target.id==='imp')importSheet();if(e.target.id==='fixB')fixedSheet();const d=e.target.closest('[data-debt]');if(d&&db){const x=debts.find(y=>y.id===d.dataset.debt);if(x)db.doc('debts/'+x.id).update({done:!x.done}).catch(()=>toast('Pas enregistré'))}});
+document.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)editSheet(it.dataset.id);if(e.target.id==='imp')importSheet();if(e.target.id==='oldD'){showOld=!showOld;render()}if(e.target.id==='fixB')fixedSheet();const d=e.target.closest('[data-debt]');if(d&&db){const x=debts.find(y=>y.id===d.dataset.debt);if(x)db.doc('debts/'+x.id).update({done:!x.done,doneAt:x.done?null:Date.now()}).catch(()=>toast('Pas enregistré'))}});
 
 load();render();
-{const sp=$('splash');sp.addEventListener('click',()=>{view='mois';month=today().slice(0,7);render();scrollTo(0,0);sp.classList.add('out');setTimeout(()=>sp.hidden=true,400)})}
+{const sp=$('splash');let gone=false;const go=()=>{if(gone)return;gone=true;view='mois';month=today().slice(0,7);render();scrollTo(0,0);sp.classList.add('out');setTimeout(()=>sp.hidden=true,400)};
+const BAG='<svg class="bag" viewBox="0 0 58 62"><path d="M20 10 L 38 10 L 33 18 C 50 24, 56 40, 52 52 C 48 60, 10 60, 6 52 C 2 40, 8 24, 25 18 Z" fill="#2fa86a" stroke="#0b0b0b" stroke-width="3" stroke-linejoin="round"/><path d="M18 8 C 24 2, 34 2, 40 8" fill="none" stroke="#0b0b0b" stroke-width="3"/><text x="29" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="24" fill="#0b3d27">$</text></svg>';
+sp.addEventListener('click',()=>{if(sp.dataset.raining){go();return}sp.dataset.raining=1;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){go();return}
+  const r=$('rain'),W=innerWidth;let html='';
+  for(let k=0;k<34;k++){const t=k%3,x=Math.random()*W,d=(1.1+Math.random()*.9).toFixed(2)+'s',w=(Math.random()*.6).toFixed(2)+'s',dx=Math.round(Math.random()*80-40)+'px',rot=Math.round(Math.random()*720-360)+'deg';
+    const st='left:'+Math.round(x-30)+'px;--d:'+d+';--w:'+w+';--x:'+dx+';--r:'+rot;
+    html+=t===0?'<i class="coin" style="'+st+'">$</i>':t===1?'<i class="bill" style="'+st+'">$</i>':'<i style="'+st+'">'+BAG+'</i>'}
+  r.innerHTML=html;setTimeout(go,1700)})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});

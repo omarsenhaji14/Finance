@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="wall" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#16916a"/><stop offset="1" stop-color="#073727"/></radialGradient>
+<linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2414"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="200"><stop offset="0" stop-color="#fff36b"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
+</defs>
+<rect class="bg" width="512" height="512" fill="url(#wall)"/>
+<g class="bgdeco">
+ <g fill="#000" opacity=".16"><circle cx="70" cy="90" r="40"/><circle cx="450" cy="150" r="30"/><circle cx="60" cy="330" r="22"/></g>
+ <g transform="rotate(-12 420 120)" stroke-linecap="round" fill="none">
+  <path d="M452 86 C 440 66, 396 64, 394 92 C 392 118, 450 116, 450 142 C 450 170, 404 172, 390 152" stroke="#0b0b0b" stroke-width="30"/>
+  <path d="M420 54 L 420 184" stroke="#0b0b0b" stroke-width="30"/>
+  <path d="M452 86 C 440 66, 396 64, 394 92 C 392 118, 450 116, 450 142 C 450 170, 404 172, 390 152" stroke="url(#gold)" stroke-width="18"/>
+  <path d="M420 54 L 420 184" stroke="url(#gold)" stroke-width="18"/>
+  <rect x="413" y="180" width="14" height="30" rx="7" fill="#ffb000"/>
+ </g>
+ <g fill="#ff5fa2"><circle cx="96" cy="160" r="6"/><rect x="90" y="160" width="12" height="40" rx="6"/><circle cx="128" cy="120" r="4"/></g>
+ <g fill="#fff" opacity=".6"><circle cx="150" cy="70" r="3"/><circle cx="360" cy="60" r="2.5"/><circle cx="470" cy="260" r="3"/><circle cx="40" cy="230" r="2.5"/></g>
+</g>
+<g stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+ <!-- jacket -->
+ <path d="M34 520 C 44 432, 116 398, 196 388 L 316 388 C 396 398, 468 432, 478 520 Z" fill="#d8bf8c"/>
+ <path d="M196 388 L 256 470 L 316 388 Z" fill="#f4f4f0"/>
+ <path d="M256 470 L 256 520" fill="none" stroke-width="6"/>
+ <path d="M190 386 L 168 430 L 236 448 Z" fill="#b9985f"/>
+ <path d="M322 386 L 344 430 L 276 448 Z" fill="#b9985f"/>
+ <rect x="120" y="462" width="44" height="10" rx="3" fill="#b9985f" stroke-width="5"/>
+ <!-- neck -->
+ <path d="M220 330 L 220 392 C 236 410, 276 410, 292 392 L 292 330 Z" fill="#dcae86"/>
+ <!-- ears -->
+ <ellipse cx="164" cy="262" rx="17" ry="24" fill="#e6b994"/><ellipse cx="348" cy="262" rx="17" ry="24" fill="#e6b994"/>
+ <!-- head -->
+ <path d="M168 210 C 166 150, 346 150, 344 210 L 346 270 C 346 340, 306 378, 256 378 C 206 378, 166 340, 166 270 Z" fill="#e8bd98"/>
+</g>
+<!-- chain -->
+<path d="M222 396 C 236 418, 276 418, 290 396" fill="none" stroke="#f2c230" stroke-width="4"/>
+<!-- beard -->
+<path d="M168 246 C 168 330, 206 380, 256 380 C 306 380, 344 330, 344 246 C 338 284, 322 300, 304 304 C 292 294, 274 290, 256 292 C 238 290, 220 294, 208 304 C 190 300, 174 284, 168 246 Z" fill="#1c1917" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"/>
+<ellipse cx="256" cy="324" rx="21" ry="8" fill="#c7867a" stroke="#0b0b0b" stroke-width="4"/>
+<path d="M248 344 L 256 356 L 264 344" fill="#1c1917" stroke="none"/>
+<!-- nose -->
+<path d="M256 250 C 252 270, 244 282, 246 290 C 252 294, 262 294, 268 290" fill="none" stroke="#9c6e52" stroke-width="5" stroke-linecap="round"/>
+<!-- glasses -->
+<g stroke="#0b0b0b" stroke-width="10" stroke-linejoin="round">
+ <path d="M168 238 L 186 238 M 326 238 L 344 238" fill="none"/>
+ <circle cx="218" cy="248" r="34" fill="url(#lens)"/><circle cx="294" cy="248" r="34" fill="url(#lens)"/>
+ <path d="M250 240 C 254 234, 258 234, 262 240" fill="none"/>
+</g>
+<path d="M200 232 C 206 226, 216 224, 224 226" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M276 232 C 282 226, 292 224, 300 226" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<!-- cap -->
+<g transform="translate(0 -12)">
+<g stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round">
+ <path d="M160 214 C 154 110, 358 110, 352 214 Z" fill="#161616"/>
+ <path d="M150 212 C 200 192, 312 192, 362 212 C 344 232, 168 232, 150 212 Z" fill="#232323"/>
+</g>
+<path d="M200 150 C 220 132, 292 132, 312 150" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(256 170) rotate(-6)" stroke-linecap="round" fill="none">
+ <circle r="30" fill="#efe3c2" stroke="#0b0b0b" stroke-width="5"/>
+ <path d="M10 -10 C 6 -18, -12 -18, -12 -8 C -12 2, 12 0, 12 10 C 12 20, -8 20, -12 12" stroke="#161616" stroke-width="7"/>
+ <path d="M0 -24 L 0 24" stroke="#161616" stroke-width="5"/>
+</g>
+</g>
+<!-- paint drips under cap brim -->
+<g fill="#161616" transform="translate(0 -12)"><rect x="196" y="222" width="8" height="18" rx="4"/><rect x="318" y="220" width="7" height="14" rx="3.5"/></g>
+</svg>
